@@ -277,7 +277,6 @@ TOPDIR="kgrow_${KGROW}_bend_${BEND}"
 mkdir -p "$TOPDIR"
 
 # Generate seeds automatically (or replace with your own list)
-# For reproducibility, you can fix RANDOM with e.g. RANDOM=12345
 for ((ens=1; ens<=N_ENS; ens++)); do
     seed=$RANDOM
     outdir="$TOPDIR/ens${ens}"

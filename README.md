@@ -5,6 +5,8 @@
 #### AFINES MODIFIED TO SIMULATE FILAMENT GROWTH IN LIMITED RESOUCE POOL ####
 
 ##### as detailed in : #####
+#### A growth number controls topological defect states in dense assemblies of semiflexible polymers ####
+[Paper Link coming soon](coming soon) 
 #### Growth-induced collective bending and kinetic trapping of cytoskeletal filaments ####
 [Paper Link](https://onlinelibrary.wiley.com/doi/10.1002/cm.21877) 
 #### A versatile framework for simulating the dynamics mechanical structure of cytoskeletal networks ####

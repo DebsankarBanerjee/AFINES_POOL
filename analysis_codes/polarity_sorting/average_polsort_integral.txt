@@ -1,0 +1,2 @@
+# Average integrated polsort across all ens folders
+15.239245

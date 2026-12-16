@@ -247,6 +247,65 @@ link_intersect_flag=true
 actin_pos_str=0,0,0:1,2,3.141
 ```
 
+### Input source file example ###
+Below is an example of an input source file named afines_Kgrow_11.4.sh. 
+To run a simulation in a cluster using this configuration, enter the command
+     ```   
+    >sbatch afines_Kgrow_11.4.sh
+    ```
+#### afines_Kgrow_11.4.sh ####
+```
+#!/bin/bash
+#SBATCH -N 1
+#SBATCH -n 32                  # 32 tasks
+#SBATCH -c 1                   # 1 core per task
+#SBATCH --nodelist=dobby25     # force run on a node named dobby25
+#SBATCH --mem-per-cpu=2G       # 2 GB per CPU
+#SBATCH -J kgrow_single
+#SBATCH -o out_kgrow_single_%j.txt
+
+# -------------------------------
+# User parameters
+# -------------------------------
+BEND=0.068
+KGROW=11.4	#57.0     # <-- pick your kgrow value here
+TF=100		#3       # <-- matching tf for this kgrow
+N_ENS=64       # number of ensembles to run
+
+# Make top-level output directory
+TOPDIR="kgrow_${KGROW}_bend_${BEND}"
+mkdir -p "$TOPDIR"
+
+# Generate seeds automatically (or replace with your own list)
+# For reproducibility, you can fix RANDOM with e.g. RANDOM=12345
+for ((ens=1; ens<=N_ENS; ens++)); do
+    seed=$RANDOM
+    outdir="$TOPDIR/ens${ens}"
+    mkdir -p "$outdir"
+
+    srun --exclusive -n1 -c1 ./bin/afines \
+        --npolymer 97 \
+        --myseed $seed \
+        --xrange 20 --yrange 20 \
+        --p_motor_density 0 --a_motor_density 0 \
+        --kgrow $KGROW \
+        --pool_density 15 \
+        --nlink_max 10 \
+        --polymer_bending_modulus $BEND \
+        --kexv 0.25 \
+        --dir "$outdir" \
+        --nmonomer 2 \
+        --nframes 300 \
+        --nmsgs 100 \
+        --tf $TF &
+done
+
+wait
+echo "All $N_ENS runs finished for kgrow=$KGROW, tf=$TF."
+
+```
+
+
 ### Contribution guidelines ###
 
 * Email: shiladtb@andrew.cmu.edu
